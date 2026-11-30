@@ -8,7 +8,7 @@ Delay onset           Search onset            First target fixation          Res
                              |-------------------- total RT ---------------------->|
 ```
 
-The repository separates EyeLink preprocessing and quality control, participant-level behavioral models, and multilevel inference. It is adapted from My pupil Project
+The repository separates EyeLink preprocessing and quality control, participant-level behavioral models, and multilevel inference. It is adapted from my pupil Project
 
 ![Pupil-change coefficients for the five multilevel timing models](examples/figures/04-multilevel-effects.png)
 
