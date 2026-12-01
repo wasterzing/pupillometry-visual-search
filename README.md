@@ -2,7 +2,7 @@
 
 This project examines how pupil change before search relates to behavioral patterns. EyeLink samples from the delay period provide the preparatory pupil measure. Search onset, the first fixation on the target, and the response define the timing outcomes.
 
-The repository separates EyeLink preprocessing and quality control, participant-level behavioral models, and multilevel inference. It is adapted from my pupil Project
+The repository separates EyeLink preprocessing and quality control, participant-level behavioral models, and multilevel inference. It is adapted from my pupil project
 
 ![Pupil-change coefficients for the five multilevel timing models](examples/figures/04-multilevel-effects.png)
 
