@@ -1,20 +1,18 @@
 # Preparatory pupil dynamics and the timing of visual search
 
-How does pupil size before a search relate to how quickly someone finds the target and responds? We measure pupil change during the delay, then split reaction time at the first fixation on the target.
+This project is intended to show how you can process pupillometry data, set analysis windows, and model the pupillometry data in the delay window with eye-tracking and behavioral data for attentional search studies. The experimental setup looks like:
 
-```text
-Delay onset           Search onset            First target fixation          Response
-     |---- pupil change ---->|---- target acquisition ---->|---- post-fixation ---->|
-                             |-------------------- total RT ---------------------->|
-```
+- Delay onset: preparatory pupil change
+- Search onset: target acquisition and post-fixation
+- Response: total RT and behavioral data
 
-This repository grew out of Wyatt Sterzing's Harvey pupil project. The workflow starts with the raw EyeLink sample reports and produces a trial table you can use for the participant-level and multilevel models.
+This project contains demo and sample data:
 
 ![Pupil-change coefficients for the five multilevel timing models](examples/figures/04-multilevel-effects.png)
 
-The figure comes from the simulated demo. Error bars on the coefficient plots show the estimate ± 1.96 standard errors (an approximate 95% interval). An asterisk marks a singular fit.
+The figure above comes from the sample data and represents the multilevel models you can use
 
-## Run the pipeline
+## How to run the pipeline:
 
 Install these two R packages before running the pipeline. PupilPre cleans the gaze and pupil samples, and VWPre builds the event time series.
 
@@ -30,7 +28,7 @@ Rscript run_pipeline.R data/config.R
 
 For a test run, set `participants` and `blocks` to a small subset. Leave both as `NULL` to run every matching export. Give each run a new or empty `output_dir`.
 
-## Inputs
+## Inputs you must import:
 
 | Setting | Format |
 | --- | --- |
@@ -42,7 +40,7 @@ Use the EyeLink sample export layout that includes `RECORDING_SESSION_LABEL`, `T
 
 The script reads the participant ID and block from the sample filename and ignores leading zeros in numeric IDs. Check that each participant–block–trial combination appears only once per input table. The joined table keeps pupil trials that pass QC and flags missing behavioral or fixation matches. If two inputs use the same column name, the incoming column gets a `behavior_` or `fixation_` prefix.
 
-## Pupil measures
+## Pupil measures:
 
 Both methods use the right eye and keep the original settings for off-screen samples, blinks, and artifacts. The default screen size is 2560 × 1440 pixels. You can inspect the full cleaned time series in the sample output, including samples outside the analysis windows.
 
@@ -53,7 +51,7 @@ Both methods use the right eye and keep the original settings for off-screen sam
 
 The valid-sample percentage is based on the rows actually recorded in each window. Set `sampling_hz` to the recording rate to see how those counts compare with the expected number of samples. Use the coverage columns to spot windows with too few or too many rows. Trial inclusion follows the validity rules in the table. Note the method and sample rate when reporting results.
 
-## Outputs
+## Outputs:
 
 Look for the `pipeline/` folder inside `output_dir` when processing finishes.
 
@@ -67,7 +65,7 @@ Look for the `pipeline/` folder inside `output_dir` when processing finishes.
 
 Keep local configuration, participant data, and generated results in the ignored `data/` and `results/` directories.
 
-## Behavioral performance and tonic pupil state
+## Behavioral performance and tonic pupil state:
 
 Once the onset pipeline finishes, pass its trial table to `run_analysis.R`. This step follows the analyses in `behavAnalysis.R` and `persistanceAnalysis.R`.
 
