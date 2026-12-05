@@ -28,7 +28,7 @@ Rscript run_pipeline.R data/config.R
 
 For a test run, set `participants` and `blocks` to a small subset. Leave both as `NULL` to run every matching export. Give each run a new or empty `output_dir`.
 
-## Inputs you must import:
+## Inputs and Imports:
 
 | Setting | Format |
 | --- | --- |
